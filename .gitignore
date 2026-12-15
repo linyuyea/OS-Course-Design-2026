@@ -1,0 +1,27 @@
+# Rust build artifacts
+target/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# IDE local configuration
+.vscode/
+.idea/
+
+# Sensitive files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+credentials*

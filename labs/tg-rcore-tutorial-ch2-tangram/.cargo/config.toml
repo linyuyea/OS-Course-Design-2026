@@ -1,0 +1,28 @@
+# 默认编译目标：RISC-V 64 位裸机平台
+# 使 cargo build 自动进行交叉编译，无需每次指定 --target
+[build]
+target = "riscv64gc-unknown-none-elf"
+
+# QEMU 图形运行器：与实验一已验证的 VirtIO-GPU GTK 配置一致
+# cargo run 时自动调用，串口输出保留在终端，图像显示在 GTK 窗口
+[target.riscv64gc-unknown-none-elf]
+runner = [
+    "qemu-system-riscv64",
+    "-machine", "virt",
+    "-m", "128M",
+    "-device", "virtio-gpu-device",
+    "-display", "gtk",
+    "-serial", "stdio",
+    "-monitor", "none",
+    "-bios", "none",
+    "-kernel",
+]
+
+# tg-user 用户态库的配置，由 build.rs 读取
+# TG_USER_CRATE   : cargo clone 时使用的 crates.io 包名
+# TG_USER_LOCAL_DIR: 本地缓存目录名（位于 ch2/ 下）
+# TG_USER_VERSION : 目标版本号
+[env]
+TG_USER_CRATE     = "tg-rcore-tutorial-user"
+TG_USER_LOCAL_DIR = "tg-rcore-tutorial-user"
+TG_USER_VERSION   = "0.4.10"
