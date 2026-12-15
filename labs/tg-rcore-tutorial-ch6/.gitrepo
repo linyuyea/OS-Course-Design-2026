@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = git@github.com:rcore-os/tg-rcore-tutorial-ch6.git
+	branch = test
+	commit = 1c32714b4b48bfcd3ae6dce6ec674b680b520303
+	parent = 248c5f10db7c97c0947a4cf5d00378dd38c1184f
+	method = merge
+	cmdver = 0.4.9

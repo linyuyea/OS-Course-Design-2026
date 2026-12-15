@@ -25,3 +25,7 @@ __pycache__/
 id_rsa*
 id_ed25519*
 credentials*
+
+# Lab 6 generated game runtime artifacts
+/labs/tg-rcore-tutorial-ch6/game-runtime/fs.img
+/labs/tg-rcore-tutorial-ch6/game-runtime/kernel
